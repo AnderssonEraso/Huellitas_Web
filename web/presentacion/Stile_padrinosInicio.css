@@ -1,0 +1,205 @@
+/* General Background */
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Dark background container */
+.dark-background {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px;
+    background: url(../presentacion/imagenes/padripess.png) no-repeat center center;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    margin-top: 18px;
+    margin-bottom: 18px;
+    transition: background-color 0.5s ease; /* Agrega una transición de fondo */
+}
+/* Overlay oscuro para mejorar la legibilidad del texto */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Ajusta la opacidad para oscurecer la imagen */
+    z-index: 1; /* Para que el overlay esté detrás del contenido */
+}
+
+/* Contenedor para las tarjetas */
+.cards-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Info Box Styles */
+.info-box {
+    width: 300px;
+    padding: 20px;
+    border-radius: 20px;
+    color: #fff;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición al pasar el cursor */
+}
+
+/* Efecto de transición para Info Box al pasar el cursor */
+.info-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Specific Colors */
+.green-box {
+    background-color: rgba(34, 139, 34, 0.9); /* Verde bosque */
+    border: 4px solid rgba(0, 100, 0, 0.8); /* Borde verde oscuro */
+    box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.85); /* Sombra mucho más intensa */
+    border-radius: 15px; /* Esquinas redondeadas opcionales */
+}
+
+.pink-box {
+   background-color: rgba(34, 139, 34, 0.9); /* Verde bosque */
+    border: 4px solid rgba(0, 100, 0, 0.8); /* Borde verde oscuro */
+    box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.85); /* Sombra mucho más intensa */
+    border-radius: 15px; /* Esquinas redondeadas opcionales */
+}
+
+
+/* Estilo personalizado para los títulos */
+.info-box h2 {
+    font-size: 1.8em;
+    color: #fff; /* Color dorado */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    transition: color 0.5s ease; /* Transición para el color */
+}
+
+/* Texto centrado y aumentado */
+.info-box p,
+.info-box ol,
+.info-box ul {
+    font-size: 1.1em;
+    font-weight: normal;
+    line-height: 1.6em;
+    text-align: center;
+}
+
+/* Button Styling */
+.btn-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-padripet {
+    background-color: #117521;
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-padripet:hover {
+    background-color: #19ab30;
+}
+
+.btn-adicionar:hover {
+    background-color: #1dba35;
+    transform: scale(1.05);
+}
+
+.btn-adicionar:active {
+    background-color: #005d03;
+    transform: scale(0.95);
+}
+/* Overlay oscuro para mejorar la legibilidad del texto */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3); /* Reduce la opacidad para aclarar la imagen */
+    z-index: 1; /* Para que el overlay esté detrás del contenido */
+}
+
+
+/* Ajustes para el contenedor de textos dentro del header */
+header .textos-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%; /* Asegúrate de que el contenedor ocupe toda la altura */
+    text-align: center;
+    position: relative; /* Para que el contenido esté por encima del overlay */
+    z-index: 2; /* Asegura que el texto esté delante del overlay */
+    padding: 0 20px; /* Agrega espacio para evitar que el texto toque los bordes */
+}
+
+/* Animación de entrada para h2 */
+.textos-header h2 {
+    font-size: 30px;
+    font-weight: 400;
+    color: #fff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8); /* Sombra para mejorar visibilidad */
+    opacity: 0;
+    transform: translateY(-20px); /* Comienza un poco hacia arriba */
+    transition: transform 0.8s ease, opacity 0.8s ease; /* Transición suave */
+}
+
+/* Animación de entrada para h1 */
+.textos-header h1 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8); /* Sombra para mejorar visibilidad */
+    opacity: 0;
+    transform: translateY(20px); /* Comienza un poco hacia abajo */
+    transition: transform 0.8s ease, opacity 0.8s ease; /* Transición suave */
+}
+
+/* Clase para activar las animaciones */
+.textos-header.visible h2 {
+    opacity: 1;
+    transform: translateY(0); /* Vuelve a su posición original */
+}
+
+.textos-header.visible h1 {
+    opacity: 1;
+    transform: translateY(0); /* Vuelve a su posición original */
+}
+
+/* Estilos del header */
+header {
+    width: 100%;
+    height: 600px;
+    background: url(../presentacion/imagenes/post1.png);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Estilos para el efecto wave */
+.wave {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
